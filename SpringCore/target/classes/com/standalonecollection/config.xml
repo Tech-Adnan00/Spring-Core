@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+            http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/util
+            http://www.springframework.org/schema/util/spring-util.xsd">
+
+  
+<!--Standalone Collection -->
+<util:list list-class="java.util.Vector" id="bestfriend">
+  <value>Aman</value>
+  <value>Rohit</value>
+  <value>Mohit</value>
+  <value>Ankit</value>
+</util:list>
+<!--Standalone collection-->
+<util:map map-class="java.util.HashMap" id="fees">
+<entry key="Java" value="5000"/>
+<entry key=" Spring Framework" value="20000"/>
+<entry key="DBMS" value="3000"/>
+<entry key="Web Development " value="12000"/>
+</util:map>
+
+    
+    <bean id="person1" class="com.standalonecollection.Person">
+   <!-- <property name="friends"> <ref bean="bestfriend"/></property>-->
+        <property name="friends" ref="bestfriend"/>    
+        <property name="feesstructure" ref="fees"/>
+    </bean>
+</beans>
